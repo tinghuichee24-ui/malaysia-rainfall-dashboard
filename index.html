@@ -7,6 +7,8 @@
 <title>Malaysia Rainfall Dashboard</title>
 
 <style>
+
+/* GENERAL SETTINGS */
 * {
     margin: 0;
     padding: 0;
@@ -23,10 +25,13 @@ body {
     color: #173448;
 }
 
+/* HEADER */
 header {
     background: #102b3f;
     color: white;
     padding: 55px 8%;
+    position: relative;
+    overflow: hidden;
 }
 
 .eyebrow {
@@ -48,6 +53,7 @@ header p {
     max-width: 650px;
 }
 
+/* NAVIGATION */
 nav {
     background: white;
     padding: 17px 8%;
@@ -65,26 +71,29 @@ nav a {
     color: #315064;
     font-size: 13px;
     font-weight: 600;
+    transition: color 0.3s;
 }
 
 nav a:hover {
     color: #168d91;
 }
 
+/* MAIN CONTENT */
 main {
     max-width: 1450px;
     margin: auto;
     padding: 45px 6%;
 }
 
+/* GRAPH SECTIONS */
 .graph-section {
-    margin-bottom: 55px;
+    margin-bottom: 60px;
     scroll-margin-top: 85px;
 }
 
 .section-top {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
     margin-bottom: 20px;
 }
@@ -94,18 +103,45 @@ main {
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 2px;
+    padding-top: 4px;
+    white-space: nowrap;
 }
 
 .section-top h2 {
     font-size: clamp(20px, 3vw, 27px);
+    line-height: 1.4;
 }
 
+/* GRAPH DESCRIPTION */
+.graph-description {
+    color: #647985;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: -8px 0 18px 42px;
+    max-width: 850px;
+}
+
+/* INTERACTIVE GUIDE */
+.interaction-note {
+    color: #168d91;
+    background: #e5f5f2;
+    border-left: 3px solid #168d91;
+    padding: 12px 16px;
+    margin: 0 0 18px 42px;
+    font-size: 13px;
+    line-height: 1.7;
+    border-radius: 5px;
+    max-width: 850px;
+}
+
+/* POWER BI CONTAINER */
 .graph-box {
     background: white;
     border: 1px solid #e4eaed;
     border-radius: 16px;
     padding: 12px;
     box-shadow: 0 8px 25px rgba(16, 43, 63, 0.06);
+    overflow: hidden;
 }
 
 .graph-box iframe {
@@ -116,6 +152,7 @@ main {
     border-radius: 9px;
 }
 
+/* FOOTER */
 footer {
     background: #102b3f;
     color: #c4d3dc;
@@ -124,7 +161,9 @@ footer {
     font-size: 12px;
 }
 
+/* RESPONSIVE DESIGN */
 @media (max-width: 768px) {
+
     header {
         padding: 40px 6%;
     }
@@ -138,24 +177,42 @@ footer {
         padding: 15px 5%;
     }
 
+    .section-top {
+        gap: 10px;
+    }
+
+    .graph-description,
+    .interaction-note {
+        margin-left: 0;
+    }
+
+    .graph-box {
+        padding: 5px;
+    }
+
     .graph-box iframe {
         height: 500px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
     <div class="eyebrow">BIG DATA ANALYTICS PROJECT</div>
+
     <h1>Malaysia Rainfall Dashboard</h1>
+
     <p>
         Explore rainfall patterns across Malaysia through
         four interactive data visualization sections.
     </p>
 </header>
 
+<!-- NAVIGATION -->
 <nav>
     <a href="#part1">PART 01</a>
     <a href="#part2">PART 02</a>
@@ -165,72 +222,114 @@ footer {
 
 <main>
 
-    
-    
 <!-- PART 01 -->
 <section class="graph-section" id="part1">
+
     <div class="section-top">
         <span class="number">01 /</span>
-        <h2>Overall Monthly Rainfall</h2>
+        <h2>Average Monthly Rainfall Heatmap Across Malaysian States</h2>
     </div>
 
+    <p class="graph-description">
+        Shows the average rainfall distribution across 13 states
+        and 3 federal territories by month, with colour intensity
+        representing rainfall levels.
+    </p>
+
     <div class="graph-box">
-      <iframe
-src="https://app.powerbi.com/view?r=eyJrIjoiNTI4ZmYwYzYtOGNhYi00OGZhLTkxNzUtMGE3MDljZTYxZWY1IiwidCI6IjI4YzZkZjUyLWIzMTItNDQ0Mi1hZjU5LTIwNzI1OGJmNjRhYiIsImMiOjEwfQ%3D%3D&pageName=4929d3fbbdda8cd5d8f1&language=en-US"
-width="100%" height="650"
-frameborder="0" allowfullscreen="true">
-</iframe>
+        <iframe
+            title="Average Monthly Rainfall Heatmap"
+            src="https://app.powerbi.com/view?r=eyJrIjoiNTI4ZmYwYzYtOGNhYi00OGZhLTkxNzUtMGE3MDljZTYxZWY1IiwidCI6IjI4YzZkZjUyLWIzMTItNDQ0Mi1hZjU5LTIwNzI1OGJmNjRhYiIsImMiOjEwfQ%3D%3D&pageName=4929d3fbbdda8cd5d8f1&language=en-US"
+            allowfullscreen="true">
+        </iframe>
     </div>
+
 </section>
 
 
-    <!-- PART 02 -->
-    <section class="graph-section" id="part2">
-        <div class="section-top">
-            <span class="number">02 /</span>
-            <h2>State Comparison</h2>
-        </div>
-        <div class="graph-box">
-           <iframe
-src="https://app.powerbi.com/view?r=eyJrIjoiNTI4ZmYwYzYtOGNhYi00OGZhLTkxNzUtMGE3MDljZTYxZWY1IiwidCI6IjI4YzZkZjUyLWIzMTItNDQ0Mi1hZjU5LTIwNzI1OGJmNjRhYiIsImMiOjEwfQ%3D%3D&pageName=48c17490956531afc27f&language=en-US"
-width="100%" height="650"
-frameborder="0" allowfullscreen="true">
-</iframe>
-        </div>
-    </section>
+<!-- PART 02 -->
+<section class="graph-section" id="part2">
 
-    <!-- PART 03 -->
-    <section class="graph-section" id="part3">
-        <div class="section-top">
-            <span class="number">03 /</span>
-            <h2>Rainfall Distribution</h2>
-        </div>
-        <div class="graph-box">
-            <iframe
-src="https://app.powerbi.com/view?r=eyJrIjoiNTI4ZmYwYzYtOGNhYi00OGZhLTkxNzUtMGE3MDljZTYxZWY1IiwidCI6IjI4YzZkZjUyLWIzMTItNDQ0Mi1hZjU5LTIwNzI1OGJmNjRhYiIsImMiOjEwfQ%3D%3D&pageName=c55f68b3700862f37de9&language=en-US"
-width="100%" height="650"
-frameborder="0" allowfullscreen="true">
-</iframe>
-        </div>
-    </section>
+    <div class="section-top">
+        <span class="number">02 /</span>
+        <h2>Overall Monthly Rainfall Trend in Malaysia</h2>
+    </div>
 
-    <!-- PART 04 -->
-    <section class="graph-section" id="part4">
-        <div class="section-top">
-            <span class="number">04 /</span>
-            <h2>Interactive Analysis</h2>
-        </div>
-        <div class="graph-box">
-         <iframe
-src="https://app.powerbi.com/view?r=eyJrIjoiNTI4ZmYwYzYtOGNhYi00OGZhLTkxNzUtMGE3MDljZTYxZWY1IiwidCI6IjI4YzZkZjUyLWIzMTItNDQ0Mi1hZjU5LTIwNzI1OGJmNjRhYiIsImMiOjEwfQ%3D%3D&pageName=987c2f0ef0cb860e9a5c&language=en-US"
-width="100%" height="650"
-frameborder="0" allowfullscreen="true">
-</iframe>
-        </div>
-    </section>
+    <p class="graph-description">
+        Presents the overall average rainfall from January to December.
+    </p>
+
+    <div class="graph-box">
+        <iframe
+            title="Overall Monthly Rainfall Trend"
+            src="https://app.powerbi.com/view?r=eyJrIjoiNTI4ZmYwYzYtOGNhYi00OGZhLTkxNzUtMGE3MDljZTYxZWY1IiwidCI6IjI4YzZkZjUyLWIzMTItNDQ0Mi1hZjU5LTIwNzI1OGJmNjRhYiIsImMiOjEwfQ%3D%3D&pageName=48c17490956531afc27f&language=en-US"
+            allowfullscreen="true">
+        </iframe>
+    </div>
+
+</section>
+
+
+<!-- PART 03 -->
+<section class="graph-section" id="part3">
+
+    <div class="section-top">
+        <span class="number">03 /</span>
+        <h2>Monthly Rainfall Variation Across Malaysian States</h2>
+    </div>
+
+    <p class="graph-description">
+        Compares rainfall variation across states and federal
+        territories using standard deviation for the selected month.
+    </p>
+
+    <p class="interaction-note">
+        ↗ INTERACTIVE GUIDE: Use the month slicer above the chart
+        to select a month and compare rainfall variation across states.
+    </p>
+
+    <div class="graph-box">
+        <iframe
+            title="Monthly Rainfall Variation Across Malaysian States"
+            src="https://app.powerbi.com/view?r=eyJrIjoiNTI4ZmYwYzYtOGNhYi00OGZhLTkxNzUtMGE3MDljZTYxZWY1IiwidCI6IjI4YzZkZjUyLWIzMTItNDQ0Mi1hZjU5LTIwNzI1OGJmNjRhYiIsImMiOjEwfQ%3D%3D&pageName=c55f68b3700862f37de9&language=en-US"
+            allowfullscreen="true">
+        </iframe>
+    </div>
+
+</section>
+
+
+<!-- PART 04 -->
+<section class="graph-section" id="part4">
+
+    <div class="section-top">
+        <span class="number">04 /</span>
+        <h2>Historical Monthly Rainfall Pattern Across Malaysian States</h2>
+    </div>
+
+    <p class="graph-description">
+        Displays the average monthly rainfall pattern for the
+        selected state, allowing comparisons across different months.
+    </p>
+
+    <p class="interaction-note">
+        ↗ INTERACTIVE GUIDE: Use the state slicer above the chart
+        to select a state and explore its monthly rainfall pattern.
+    </p>
+
+    <div class="graph-box">
+        <iframe
+            title="Historical Monthly Rainfall Pattern"
+            src="https://app.powerbi.com/view?r=eyJrIjoiNTI4ZmYwYzYtOGNhYi00OGZhLTkxNzUtMGE3MDljZTYxZWY1IiwidCI6IjI4YzZkZjUyLWIzMTItNDQ0Mi1hZjU5LTIwNzI1OGJmNjRhYiIsImMiOjEwfQ%3D%3D&pageName=987c2f0ef0cb860e9a5c&language=en-US"
+            allowfullscreen="true">
+        </iframe>
+    </div>
+
+</section>
 
 </main>
 
+<!-- FOOTER -->
 <footer>
     Malaysia Rainfall Pattern Analysis | Big Data Analytics Project
 </footer>
