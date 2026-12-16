@@ -4,144 +4,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Malaysia Rainfall Dashboard</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background: #0b1124;
-  color: #f1f5f9;
-  min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6f7;
+    color: #173448;
 }
 
 header {
-  padding: 25px 6%;
-  background: #111b35;
-  border-bottom: 1px solid #263451;
+    background: #102b3f;
+    color: white;
+    padding: 55px 8%;
 }
 
-.brand {
-  color: #67e8f9;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 2px;
+.eyebrow {
+    color: #70d6d0;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
 }
 
 header h1 {
-  font-size: clamp(26px, 4vw, 40px);
-  margin-top: 12px;
+    font-size: clamp(32px, 5vw, 54px);
+    margin-bottom: 14px;
 }
 
 header p {
-  color: #a5b4cc;
-  font-size: 14px;
-  margin-top: 8px;
+    color: #c4d3dc;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+nav {
+    background: white;
+    padding: 17px 8%;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #e4eaed;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    text-decoration: none;
+    color: #315064;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #168d91;
 }
 
 main {
-  max-width: 1450px;
-  margin: auto;
-  padding: 35px 5%;
+    max-width: 1450px;
+    margin: auto;
+    padding: 45px 6%;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 30px;
+.graph-section {
+    margin-bottom: 55px;
+    scroll-margin-top: 85px;
 }
 
-.card {
-  background: linear-gradient(135deg, #192947, #151d38);
-  border: 1px solid #304263;
-  border-radius: 16px;
-  padding: 22px;
+.section-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
 }
 
-.card p {
-  color: #a5b4cc;
-  font-size: 13px;
+.number {
+    color: #168d91;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
-.card h2 {
-  font-size: 30px;
-  margin: 8px 0;
-  color: #67e8f9;
+.section-top h2 {
+    font-size: clamp(20px, 3vw, 27px);
 }
 
-.card small {
-  color: #a5b4cc;
+.graph-box {
+    background: white;
+    border: 1px solid #e4eaed;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 8px 25px rgba(16, 43, 63, 0.06);
 }
 
-.dashboard {
-  background: #151f38;
-  border: 1px solid #304263;
-  border-radius: 18px;
-  padding: 25px;
-}
-
-.dashboard h2 {
-  margin-bottom: 8px;
-}
-
-.dashboard p {
-  color: #a5b4cc;
-  font-size: 13px;
-  margin-bottom: 22px;
-}
-
-.dashboard iframe {
-  width: 100%;
-  height: 780px;
-  border: none;
-  border-radius: 10px;
-  background: white;
-}
-
-.placeholder {
-  min-height: 400px;
-  background: #101a30;
-  border: 1px dashed #526887;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 25px;
-}
-
-.placeholder h3 {
-  color: #67e8f9;
-  margin-bottom: 10px;
-}
-
-.placeholder p {
-  color: #a5b4cc;
+.graph-box iframe {
+    width: 100%;
+    height: 650px;
+    border: none;
+    display: block;
+    border-radius: 9px;
 }
 
 footer {
-  text-align: center;
-  padding: 25px;
-  color: #71829d;
-  font-size: 12px;
+    background: #102b3f;
+    color: #c4d3dc;
+    text-align: center;
+    padding: 25px;
+    font-size: 12px;
 }
 
-@media(max-width: 650px) {
-  .stats {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 768px) {
+    header {
+        padding: 40px 6%;
+    }
 
-  .dashboard iframe {
-    height: 550px;
-  }
+    main {
+        padding: 30px 4%;
+    }
+
+    nav {
+        gap: 15px;
+        padding: 15px 5%;
+    }
+
+    .graph-box iframe {
+        height: 500px;
+    }
 }
 </style>
 </head>
@@ -149,58 +148,83 @@ footer {
 <body>
 
 <header>
-  <div class="brand">RAINFALL INSIGHTS</div>
-  <h1>Malaysia Rainfall Dashboard</h1>
-  <p>Rainfall Pattern Analysis · Malaysia · 2016–2026</p>
+    <div class="eyebrow">BIG DATA ANALYTICS PROJECT</div>
+    <h1>Malaysia Rainfall Dashboard</h1>
+    <p>
+        Explore rainfall patterns across Malaysia through
+        four interactive data visualization sections.
+    </p>
 </header>
+
+<nav>
+    <a href="#part1">PART 01</a>
+    <a href="#part2">PART 02</a>
+    <a href="#part3">PART 03</a>
+    <a href="#part4">PART 04</a>
+</nav>
 
 <main>
 
-  <div class="stats">
+    <!-- PART 01 -->
+    <section class="graph-section" id="part1">
+        <div class="section-top">
+            <span class="number">01 /</span>
+            <h2>Overall Monthly Rainfall</h2>
+        </div>
+        <div class="graph-box">
+            <iframe src="PASTE_EMBED_URL_1_HERE"
+                title="Part 1 Rainfall Graph"
+                allowfullscreen="true">
+            </iframe>
+        </div>
+    </section>
 
-    <div class="card">
-      <p>Highest Monthly Average</p>
-      <h2>396.07</h2>
-      <small>November · mm</small>
-    </div>
+    <!-- PART 02 -->
+    <section class="graph-section" id="part2">
+        <div class="section-top">
+            <span class="number">02 /</span>
+            <h2>State Comparison</h2>
+        </div>
+        <div class="graph-box">
+            <iframe src="PASTE_EMBED_URL_2_HERE"
+                title="Part 2 Rainfall Graph"
+                allowfullscreen="true">
+            </iframe>
+        </div>
+    </section>
 
-    <div class="card">
-      <p>Lowest Monthly Average</p>
-      <h2>191.23</h2>
-      <small>March · mm</small>
-    </div>
+    <!-- PART 03 -->
+    <section class="graph-section" id="part3">
+        <div class="section-top">
+            <span class="number">03 /</span>
+            <h2>Rainfall Distribution</h2>
+        </div>
+        <div class="graph-box">
+            <iframe src="PASTE_EMBED_URL_3_HERE"
+                title="Part 3 Rainfall Graph"
+                allowfullscreen="true">
+            </iframe>
+        </div>
+    </section>
 
-    <div class="card">
-      <p>States & Federal Territories</p>
-      <h2>16</h2>
-      <small>Across Malaysia</small>
-    </div>
-
-  </div>
-
-  <div class="dashboard">
-
-    <h2>Rainfall Analytics</h2>
-
-    <p>
-      Explore rainfall patterns through interactive
-      charts and visualizations.
-    </p>
-
-    <!-- POWER BI EMBED CODE GOES HERE -->
-
-    <div class="placeholder">
-      <h3>Power BI Interactive Dashboard</h3>
-      <p>Your interactive rainfall graphs will appear here.</p>
-      <p>Replace this section with your Power BI iframe.</p>
-    </div>
-
-  </div>
+    <!-- PART 04 -->
+    <section class="graph-section" id="part4">
+        <div class="section-top">
+            <span class="number">04 /</span>
+            <h2>Interactive Analysis</h2>
+        </div>
+        <div class="graph-box">
+            <iframe src="PASTE_EMBED_URL_4_HERE"
+                title="Part 4 Rainfall Graph"
+                allowfullscreen="true">
+            </iframe>
+        </div>
+    </section>
 
 </main>
 
 <footer>
-  Malaysia Rainfall Analysis | Big Data Analytics Project
+    Malaysia Rainfall Pattern Analysis | Big Data Analytics Project
 </footer>
 
 </body>
